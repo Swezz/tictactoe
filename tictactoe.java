@@ -1,29 +1,30 @@
-import java.util.Random;
+import java.util.Scanner;
 
-public class tictactoe{
-    public static void main(String[] args) {
+public class tictactoe {
 
-        Random rand = new Random();
+    // Method to take user input
+    public static int getUserInput() {
+        Scanner sc = new Scanner(System.in);
+        int slot;
 
-        int toss = rand.nextInt(2); // 0 or 1
+        while (true) {
+            System.out.print("Enter a slot number (1-9): ");
+            slot = sc.nextInt();
 
-        char player1Symbol, player2Symbol;
-        String currentPlayer;
-
-        if (toss == 0) {
-            currentPlayer = "Player 1";
-            player1Symbol = 'X';
-            player2Symbol = 'O';
-        } else {
-            currentPlayer = "Player 2";
-            player1Symbol = 'X';
-            player2Symbol = 'O';
+            if (slot >= 1 && slot <= 9) {
+                break;
+            } else {
+                System.out.println("Invalid input! Try again.");
+            }
         }
 
-        System.out.println("Toss Result:");
-        System.out.println(currentPlayer + " starts first!");
+        return slot;
+    }
 
-        System.out.println("Player 1 Symbol: " + player1Symbol);
-        System.out.println("Player 2 Symbol: " + player2Symbol);
+    public static void main(String[] args) {
+
+        int userSlot = getUserInput();
+
+        System.out.println("You selected slot: " + userSlot);
     }
 }
