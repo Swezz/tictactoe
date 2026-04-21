@@ -1,42 +1,25 @@
-import java.util.Random;
-
 public class tictactoe {
 
-    // Convert slot to row & column (UC4)
-    public static int[] convertSlot(int slot) {
-        int row = (slot - 1) / 3;
-        int col = (slot - 1) % 3;
-        return new int[]{row, col};
+    // Switch player
+    public static char switchPlayer(char current) {
+        return (current == 'X') ? 'O' : 'X';
     }
 
-    // Validate move (UC5)
-    public static boolean isValidMove(char[][] board, int row, int col) {
-        return (row >= 0 && row < 3 && col >= 0 && col < 3 && board[row][col] == '-');
+    // Dummy win check (replace with UC9 logic later)
+    public static boolean checkWin(char[][] board) {
+        return false;
     }
 
-    // Place move (UC6)
-    public static void placeMove(char[][] board, int row, int col, char symbol) {
-        board[row][col] = symbol;
-    }
-
-    // Computer move (UC7)
-    public static void computerMove(char[][] board, char symbol) {
-        Random rand = new Random();
-        int slot;
-        int row, col;
-
-        while (true) {
-            slot = rand.nextInt(9) + 1; // 1–9
-            int[] pos = convertSlot(slot);
-            row = pos[0];
-            col = pos[1];
-
-            if (isValidMove(board, row, col)) {
-                placeMove(board, row, col, symbol);
-                System.out.println("Computer chose slot: " + slot);
-                break;
+    // Check draw
+    public static boolean isBoardFull(char[][] board) {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (board[i][j] == '-') {
+                    return false;
+                }
             }
         }
+        return true;
     }
 
     // Print board
@@ -52,14 +35,44 @@ public class tictactoe {
     public static void main(String[] args) {
 
         char[][] board = {
-            {'X', '-', '-'},
-            {'-', 'O', '-'},
+            {'-', '-', '-'},
+            {'-', '-', '-'},
             {'-', '-', '-'}
         };
 
-        computerMove(board, 'O');
+        char currentPlayer = 'X';
+        boolean gameOver = false;
 
-        System.out.println("Updated Board:");
-        printBoard(board);
+        while (!gameOver) {
+
+            System.out.println("Current Player: " + currentPlayer);
+
+            // 👉 Here you will call:
+            // - user move OR computer move
+            // (integration from UC3 & UC7)
+
+            // TEMP: placing dummy move for demo
+            board[0][0] = currentPlayer;
+
+            printBoard(board);
+
+            // Check win
+            if (checkWin(board)) {
+                System.out.println("Player " + currentPlayer + " wins!");
+                gameOver = true;
+            }
+            // Check draw
+            else if (isBoardFull(board)) {
+                System.out.println("It's a draw!");
+                gameOver = true;
+            }
+            // Switch turn
+            else {
+                currentPlayer = switchPlayer(currentPlayer);
+            }
+
+            // Break to avoid infinite loop in demo
+            break;
+        }
     }
 }
